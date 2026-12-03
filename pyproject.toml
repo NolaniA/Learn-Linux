@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "linux-academy-th"
+version = "1.0.0"
+description = "Thai hands-on Linux course"
+requires-python = ">=3.10"
+dependencies = []
+[project.scripts]
+linux-academy = "linux_academy.app:main"
+[tool.setuptools]
+packages = ["linux_academy"]
+[tool.setuptools.package-data]
+linux_academy = ["lessons.json"]

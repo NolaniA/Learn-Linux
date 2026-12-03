@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "01",
+    "level": 1,
+    "title": "รู้จัก Linux และ distribution",
+    "tools": "uname, cat, /etc/os-release",
+    "theory": "Kernel จัดการ CPU หน่วยความจำและอุปกรณ์ ส่วน distribution รวม kernel, โปรแกรม user space และ package manager; Ubuntu/Debian ใช้ APT ส่วนตระกูล RHEL ใช้ DNF. Shell เป็นตัวแปลคำสั่ง ไม่ใช่ kernel. ใช้ VM ที่ snapshot ได้สำหรับงานดูแลระบบ.",
+    "practice": "uname -s; cat /etc/os-release",
+    "task": "บันทึกชื่อ kernel ที่ได้จาก uname -s ลง result.txt โดยใช้ redirect",
+    "check": "exact",
+    "expected": "Linux",
+    "quiz": {
+      "question": "ส่วนใดจัดการทรัพยากรฮาร์ดแวร์?",
+      "answer": "Kernel",
+      "choices": [
+        "Kernel",
+        "Bash",
+        "APT"
+      ],
+      "explanation": "Kernel ให้บริการแก่โปรแกรมผ่าน system calls"
+    }
+  },
+  {
+    "id": "02",
+    "level": 1,
+    "title": "Terminal และคู่มือคำสั่ง",
+    "tools": "pwd, type, man, help, history",
+    "theory": "คำสั่งประกอบด้วยชื่อ option และ argument; shell builtin ต่างจาก executable ใน PATH; man มีหลาย section เช่น 1 คือคำสั่ง 5 คือรูปแบบไฟล์. ใช้ q เพื่อออกจาก man.",
+    "practice": "type cd; pwd; man -f printf",
+    "task": "ใช้ type -t cd บันทึกผลลง result.txt",
+    "check": "exact",
+    "expected": "builtin",
+    "quiz": {
+      "question": "คำสั่งใดค้นชนิดของ cd ได้?",
+      "answer": "type",
+      "choices": [
+        "type",
+        "mkdir",
+        "chmod"
+      ],
+      "explanation": "type บอกว่าเป็น builtin, alias หรือไฟล์ executable"
+    }
+  },
+  {
+    "id": "03",
+    "level": 1,
+    "title": "Filesystem hierarchy และ path",
+    "tools": "pwd, ls, cd, mkdir",
+    "theory": "/ คือ root ของ filesystem; /etc เก็บ config, /var เก็บข้อมูลที่เปลี่ยนแปลง, /home เก็บข้อมูลผู้ใช้, /proc เป็น virtual filesystem. Absolute path เริ่มด้วย / ส่วน relative path อ้างจาก cwd.",
+    "practice": "ls -ld /etc /var /home /proc; pwd",
+    "task": "สร้างโฟลเดอร์ work/reports ภายในโฟลเดอร์ Lab",
+    "check": "dir",
+    "expected": "work/reports",
+    "quiz": {
+      "question": "path ../ หมายถึงอะไร?",
+      "answer": "ไดเรกทอรีแม่",
+      "choices": [
+        "ไดเรกทอรีแม่",
+        "root เสมอ",
+        "home เสมอ"
+      ],
+      "explanation": ".. อ้างถึง parent ของตำแหน่งปัจจุบัน"
+    }
+  },
+  {
+    "id": "04",
+    "level": 1,
+    "title": "จัดการไฟล์และไดเรกทอรี",
+    "tools": "touch, cp, mv, rm, mkdir",
+    "theory": "cp คัดลอก mv ย้ายหรือเปลี่ยนชื่อ rm ลบโดยไม่เข้าถังขยะตามปกติ; ใช้ -- ปิดการตีความ option และ quote ชื่อที่มีช่องว่าง. ตรวจ pwd ก่อนลบเสมอ.",
+    "practice": "mkdir -p work; printf 'linux\\n' > work/source.txt; cp work/source.txt work/copy.txt",
+    "task": "คัดลอก work/source.txt ไปเป็น final.txt ที่ root ของ Lab",
+    "check": "file",
+    "expected": "final.txt=linux",
+    "quiz": {
+      "question": "คำสั่งใดย้ายไฟล์โดยไม่สร้างสำเนาตามปกติ?",
+      "answer": "mv",
+      "choices": [
+        "mv",
+        "cp",
+        "cat"
+      ],
+      "explanation": "mv เปลี่ยน path ของไฟล์หรือย้ายข้าม filesystem"
+    }
+  },
+  {
+    "id": "05",
+    "level": 1,
+    "title": "อ่านไฟล์และแก้ไขข้อความ",
+    "tools": "cat, less, head, tail, nano, vim",
+    "theory": "head อ่านต้นไฟล์ tail อ่านท้ายไฟล์ less เลื่อนดูได้; tail -f ติดตามการเพิ่มข้อมูล. Editor มีทั้ง nano และ vim; vim ใช้ i เพื่อ insert และ Esc :wq เพื่อบันทึก.",
+    "practice": "printf 'alpha\\nbeta\\ngamma\\n' > sample.txt; head -n 2 sample.txt; tail -n 1 sample.txt",
+    "task": "ใช้ tail เลือกบรรทัดสุดท้ายจาก sample.txt ไป result.txt",
+    "check": "exact",
+    "expected": "gamma",
+    "quiz": {
+      "question": "คำสั่งใดติดตาม log ที่กำลังเพิ่ม?",
+      "answer": "tail -f",
+      "choices": [
+        "tail -f",
+        "head -n 1",
+        "pwd"
+      ],
+      "explanation": "tail -f รออ่านข้อมูลที่ append เข้ามา"
+    }
+  },
+  {
+    "id": "06",
+    "level": 1,
+    "title": "Redirection, pipe และค้นหาไฟล์",
+    "tools": "grep, find, sort, wc, tee",
+    "theory": "stdin=0 stdout=1 stderr=2; > เขียนทับ >> ต่อท้าย และ pipe ส่ง stdout ไป stdin ของคำสั่งถัดไป. find ค้นตาม metadata ส่วน grep ค้นเนื้อหา.",
+    "practice": "printf 'ERROR a\\nINFO b\\nERROR c\\n' > app.log; grep '^ERROR' app.log",
+    "task": "นับบรรทัด ERROR จาก app.log และเขียนเฉพาะตัวเลขลง result.txt",
+    "check": "exact",
+    "expected": "2",
+    "quiz": {
+      "question": "เครื่องหมายใดต่อท้ายไฟล์?",
+      "answer": ">>",
+      "choices": [
+        ">>",
+        ">",
+        "<"
+      ],
+      "explanation": ">> append โดยไม่ตัดข้อมูลเดิม"
+    }
+  },
+  {
+    "id": "07",
+    "level": 2,
+    "title": "User, Group และ identity",
+    "tools": "id, whoami, getent",
+    "theory": "UID ระบุตัวผู้ใช้ GID ระบุกลุ่ม; primary group และ supplementary groups ใช้กำหนดสิทธิ์. getent อ่าน identity ตาม NSS ไม่จำกัดแค่ /etc/passwd.",
+    "practice": "id; getent passwd \"$(whoami)\"",
+    "task": "บันทึก UID ปัจจุบันโดยใช้ id -u ลง result.txt",
+    "check": "uid",
+    "expected": "-",
+    "quiz": {
+      "question": "UID ของ root ปกติคือ?",
+      "answer": "0",
+      "choices": [
+        "0",
+        "1",
+        "65534"
+      ],
+      "explanation": "UID 0 มีสิทธิ์ superuser ตามระบบ Unix"
+    }
+  },
+  {
+    "id": "08",
+    "level": 2,
+    "title": "File permissions และ umask",
+    "tools": "chmod, stat, umask",
+    "theory": "r=4 w=2 x=1; directory ต้องมี x เพื่อ traverse. umask ปิด permission bits จากค่าที่โปรแกรมร้องขอ ไม่ได้บวกเลขแบบตรง ๆ. หลีกเลี่ยง chmod 777.",
+    "practice": "touch secret.txt; chmod 600 secret.txt; stat -c '%a' secret.txt",
+    "task": "สร้าง private.txt ให้ owner อ่านเขียนได้ และคนอื่นไม่มีสิทธิ์",
+    "check": "mode",
+    "expected": "private.txt=600",
+    "quiz": {
+      "question": "chmod 640 ให้ group สิทธิ์ใด?",
+      "answer": "อ่าน",
+      "choices": [
+        "อ่าน",
+        "เขียน",
+        "อ่านและเขียน"
+      ],
+      "explanation": "เลข 4 คือ read เท่านั้น"
+    }
+  },
+  {
+    "id": "09",
+    "level": 2,
+    "title": "Links และ inode",
+    "tools": "ln, stat, ls -i, readlink",
+    "theory": "Hard link อ้าง inode เดียวกันและมักข้าม filesystem ไม่ได้; symlink เก็บ path ปลายทางและอาจ dangling ได้. การ unlink ไม่ทำลาย inode หากยังมี hard link หรือ open handle.",
+    "practice": "printf 'data\\n' > original.txt; ln original.txt hard.txt; ls -i original.txt hard.txt",
+    "task": "สร้าง symlink alias.txt ชี้ไปที่ original.txt แบบ relative",
+    "check": "symlink",
+    "expected": "alias.txt=original.txt",
+    "quiz": {
+      "question": "อะไรเกิดขึ้นเมื่อปลายทาง symlink ถูกลบ?",
+      "answer": "symlink dangling",
+      "choices": [
+        "symlink dangling",
+        "symlink เปลี่ยนเป็น hard link",
+        "ไฟล์กลับมาอัตโนมัติ"
+      ],
+      "explanation": "symlink เก็บชื่อ path ไม่ได้ถือ inode ของปลายทาง"
+    }
+  },
+  {
+    "id": "10",
+    "level": 2,
+    "title": "Process, signal และ job control",
+    "tools": "ps, top, sleep, kill, jobs",
+    "theory": "Process มี PID และ parent; shell job อาจประกอบด้วยหลาย process. SIGTERM ขอให้หยุดอย่างสุภาพ ส่วน SIGKILL หยุดทันที. ใช้เฉพาะ PID ที่สร้างเองใน Lab.",
+    "practice": "sleep 60 & p=$!; ps -p \"$p\" -o pid,comm; kill -TERM \"$p\"; wait \"$p\" 2>/dev/null || true",
+    "task": "บันทึกหมายเลข signal TERM โดยใช้ kill -l TERM ลง result.txt",
+    "check": "exact",
+    "expected": "15",
+    "quiz": {
+      "question": "ควรเริ่มหยุด process ด้วย signal ใด?",
+      "answer": "SIGTERM",
+      "choices": [
+        "SIGTERM",
+        "SIGKILL เสมอ",
+        "SIGSTOP"
+      ],
+      "explanation": "SIGTERM เปิดโอกาสให้ cleanup"
+    }
+  },
+  {
+    "id": "11",
+    "level": 2,
+    "title": "Package management",
+    "tools": "apt, dpkg, dnf, rpm",
+    "theory": "Package manager จัดการ dependency และ repository; update ดัชนีไม่เท่ากับ upgrade โปรแกรม. Ubuntu ใช้ apt/dpkg, Fedora/RHEL ใช้ dnf/rpm. ตรวจ repository และลายเซ็นก่อนติดตั้ง.",
+    "practice": "apt-cache policy bash 2>/dev/null || rpm -q bash",
+    "task": "ใช้ dpkg-query -W -f='${Package}\\n' bash หรือ rpm -q --qf '%{NAME}\\n' bash เขียนผลลง result.txt",
+    "check": "exact",
+    "expected": "bash",
+    "quiz": {
+      "question": "apt update ทำอะไร?",
+      "answer": "อัปเดตดัชนีแพ็กเกจ",
+      "choices": [
+        "อัปเดตดัชนีแพ็กเกจ",
+        "อัปเกรด kernel ทันที",
+        "ลบ dependency"
+      ],
+      "explanation": "ต้องใช้คำสั่ง upgrade แยกเพื่อเปลี่ยน package ที่ติดตั้ง"
+    }
+  },
+  {
+    "id": "12",
+    "level": 2,
+    "title": "Archive และ compression",
+    "tools": "tar, gzip, xz",
+    "theory": "Archive รวมไฟล์ compression ลดขนาด; tar -czf สร้าง gzip archive ส่วน -tzf ตรวจรายการก่อนแตก. หลีกเลี่ยง extract archive ที่ไม่เชื่อถือบนระบบสำคัญ.",
+    "practice": "mkdir -p work; printf 'backup\\n' > work/note.txt; tar -czf backup.tar.gz work; tar -tzf backup.tar.gz",
+    "task": "สร้าง archive final.tar.gz ที่มี work/note.txt เนื้อหา backup",
+    "check": "archive",
+    "expected": "final.tar.gz=work/note.txt=backup",
+    "quiz": {
+      "question": "คำสั่งใดแสดงรายการ gzip tar โดยไม่แตก?",
+      "answer": "tar -tzf",
+      "choices": [
+        "tar -tzf",
+        "tar -xzf",
+        "gzip -d"
+      ],
+      "explanation": "t คือ list และ z ใช้ gzip"
+    }
+  },
+  {
+    "id": "13",
+    "level": 3,
+    "title": "Boot และ systemd units",
+    "tools": "systemctl, systemd-analyze",
+    "theory": "Boot ผ่าน firmware bootloader kernel init และ services; systemd เป็น PID 1 บนหลาย distro. Unit dependency กับ ordering ต่างกัน; enable ไม่เท่ากับ start.",
+    "practice": "ps -p 1 -o comm=; systemctl list-unit-files --type=service --no-pager | head",
+    "task": "สร้าง unit ชื่อ lab.service ใน Lab มี [Service], Type=oneshot และ ExecStart=/usr/bin/true ไม่ต้องติดตั้งบน host",
+    "check": "regexfile",
+    "expected": "lab.service=Type=oneshot[\\s\\S]*ExecStart=/usr/bin/true",
+    "quiz": {
+      "question": "enable service หมายถึง?",
+      "answer": "ตั้งให้เริ่มตาม target ที่กำหนด",
+      "choices": [
+        "ตั้งให้เริ่มตาม target ที่กำหนด",
+        "เริ่ม process ตอนนี้เสมอ",
+        "ลบ service"
+      ],
+      "explanation": "ใช้ start หรือ enable --now หากต้องการเริ่มทันที"
+    }
+  },
+  {
+    "id": "14",
+    "level": 3,
+    "title": "Logs และ journald",
+    "tools": "journalctl, dmesg, logger",
+    "theory": "Log ใช้สร้าง timeline และ correlation; journalctl -u เลือก unit, -b เลือก boot, --since จำกัดเวลา. dmesg เป็น kernel ring buffer และอาจต้องมีสิทธิ์.",
+    "practice": "printf 'INFO start\\nERROR timeout\\nINFO retry\\n' > incident.log; grep ERROR incident.log",
+    "task": "แยกบรรทัด ERROR จาก incident.log ลง result.txt",
+    "check": "exact",
+    "expected": "ERROR timeout",
+    "quiz": {
+      "question": "journalctl -b หมายถึง?",
+      "answer": "log ของ boot ปัจจุบัน",
+      "choices": [
+        "log ของ boot ปัจจุบัน",
+        "ทุก log เฉพาะ network",
+        "ลบ journal"
+      ],
+      "explanation": "ใช้ -b -1 เพื่อเลือก boot ก่อนหน้าหากยังมี log"
+    }
+  },
+  {
+    "id": "15",
+    "level": 3,
+    "title": "Disk, partition และ mount",
+    "tools": "lsblk, blkid, findmnt, df",
+    "theory": "Block device อาจมี partition, filesystem และ mount point; df วัดพื้นที่ filesystem ส่วน lsblk แสดง topology. UUID ช่วยให้ mount ไม่พึ่งชื่อ /dev/sdX. งาน partition ใช้ virtual disk เท่านั้น.",
+    "practice": "lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS; findmnt -n -o TARGET /",
+    "task": "บันทึก mount target ของ root จาก findmnt -n -o TARGET / ลง result.txt",
+    "check": "exact",
+    "expected": "/",
+    "quiz": {
+      "question": "เครื่องมือใดแสดง block devices?",
+      "answer": "lsblk",
+      "choices": [
+        "lsblk",
+        "grep",
+        "whoami"
+      ],
+      "explanation": "lsblk แสดง disk, partition และ logical volume"
+    }
+  },
+  {
+    "id": "16",
+    "level": 3,
+    "title": "Filesystem capacity และ inode",
+    "tools": "df, du, stat",
+    "theory": "ไฟล์อาจกินพื้นที่ต่างจาก apparent size; inode หมดทำให้สร้างไฟล์ไม่ได้แม้ block ยังว่าง. ไฟล์ที่ลบแต่ process เปิดอยู่ยังใช้พื้นที่ได้; ตรวจ lsof +L1.",
+    "practice": "df -h .; df -i .; du -sh .",
+    "task": "สร้าง sparse.img ขนาด apparent 1 MiB ด้วย truncate",
+    "check": "size",
+    "expected": "sparse.img=1048576",
+    "quiz": {
+      "question": "df -i ใช้ตรวจอะไร?",
+      "answer": "inode usage",
+      "choices": [
+        "inode usage",
+        "CPU usage",
+        "routing table"
+      ],
+      "explanation": "inode แสดง metadata allocation ของไฟล์"
+    }
+  },
+  {
+    "id": "17",
+    "level": 3,
+    "title": "LVM, RAID และ fstab",
+    "tools": "pvs, vgs, lvs, mdadm, findmnt",
+    "theory": "LVM มี PV→VG→LV; RAID1 mirror ช่วย availability แต่ไม่ใช่ backup; fstab กำหนด mount ตอน boot. ทดสอบ fstab ด้วย findmnt --verify --tab-file ก่อนใช้จริง; ห้ามแก้ disk จริงใน Lab.",
+    "practice": "printf 'tmpfs /mnt/lab tmpfs defaults,noauto 0 0\\n' > lab.fstab; findmnt --verify --tab-file lab.fstab",
+    "task": "เขียน storage-plan.txt มี PV, VG, LV, UUID และ RAID1 อธิบายแต่ละรายการ และวางแผน disk 2 GB ใน VM",
+    "check": "regexfile",
+    "expected": "storage-plan.txt=PV[\\s\\S]*VG[\\s\\S]*LV[\\s\\S]*UUID[\\s\\S]*RAID1",
+    "quiz": {
+      "question": "RAID1 ทดแทน backup ได้ไหม?",
+      "answer": "ไม่ได้",
+      "choices": [
+        "ไม่ได้",
+        "ได้เสมอ",
+        "ได้เมื่อ disk ใหญ่"
+      ],
+      "explanation": "RAID ไม่ป้องกันการลบผิดหรือ ransomware"
+    }
+  },
+  {
+    "id": "18",
+    "level": 3,
+    "title": "Backup และ restore",
+    "tools": "rsync, tar, sha256sum",
+    "theory": "Backup ต้องทดสอบ restore; full, incremental และ differential มี tradeoff ต่างกัน. RPO คือข้อมูลที่ยอมเสียได้ RTO คือเวลาที่รับได้ก่อนระบบกลับมา. เก็บสำเนานอกเครื่องด้วย.",
+    "practice": "mkdir -p source restored; printf 'important\\n' > source/data.txt; tar -cf snapshot.tar source; tar -xf snapshot.tar -C restored",
+    "task": "กู้คืน archive snapshot.tar ไปยัง directory recovery ใหม่ โดยสร้าง directory ก่อน แล้วตรวจเนื้อหา source/data.txt",
+    "check": "file",
+    "expected": "recovery/source/data.txt=important",
+    "quiz": {
+      "question": "สิ่งใดพิสูจน์ว่า backup ใช้งานได้?",
+      "answer": "ทดสอบ restore",
+      "choices": [
+        "ทดสอบ restore",
+        "ไฟล์มีชื่อ backup",
+        "จำนวน disk มาก"
+      ],
+      "explanation": "restore test ตรวจความครบถ้วนและวิธีการกู้คืน"
+    }
+  },
+  {
+    "id": "19",
+    "level": 4,
+    "title": "TCP/IP และ interface",
+    "tools": "ip, ping, ss",
+    "theory": "IP ใช้ส่ง packet ระหว่างเครือข่าย; TCP มี connection และ retransmission, UDP ไม่มีการรับประกันเช่น TCP. Loopback 127.0.0.1 ใช้ภายในเครื่อง; interface อาจเป็น virtual.",
+    "practice": "ip -br addr; ip route; ping -c 1 127.0.0.1",
+    "task": "บันทึกชื่อ interface loopback จาก ip -o link show lo โดยเขียนเฉพาะชื่อ lo ลง result.txt",
+    "check": "exact",
+    "expected": "lo",
+    "quiz": {
+      "question": "127.0.0.1 ใช้ทำอะไร?",
+      "answer": "loopback ภายใน host",
+      "choices": [
+        "loopback ภายใน host",
+        "default gateway เสมอ",
+        "public IP"
+      ],
+      "explanation": "loopback ไม่ออกไป physical network"
+    }
+  },
+  {
+    "id": "20",
+    "level": 4,
+    "title": "Routing และ subnet",
+    "tools": "ip route, ipcalc",
+    "theory": "Routing เลือก longest prefix match; default route ใช้เมื่อไม่มี route ที่เฉพาะกว่า. Gateway ต้องเข้าถึงได้; CIDR /24 มี 256 addresses รวม network และ broadcast ใน subnet ปกติ.",
+    "practice": "ip route; ip route get 127.0.0.1",
+    "task": "จาก 192.168.10.42/24 ให้เขียน network address แบบ CIDR ลง result.txt",
+    "check": "exact",
+    "expected": "192.168.10.0/24",
+    "quiz": {
+      "question": "route /24 และ /16 ตรงทั้งคู่ เลือกอะไร?",
+      "answer": "/24",
+      "choices": [
+        "/24",
+        "/16",
+        "เลือกสุ่ม"
+      ],
+      "explanation": "longest prefix match เลือก route เฉพาะที่สุด"
+    }
+  },
+  {
+    "id": "21",
+    "level": 4,
+    "title": "DNS และ name resolution",
+    "tools": "getent, dig, resolvectl",
+    "theory": "DNS มี A/AAAA, CNAME, MX, TXT; recursive resolver cache ตาม TTL. getent ใช้ NSS จึงอาจอ่าน /etc/hosts ก่อน DNS; dig สอบถาม DNS โดยตรง.",
+    "practice": "getent hosts localhost; cat /etc/resolv.conf",
+    "task": "เขียน hostname ที่ใช้ทดสอบ loopback name resolution ลง result.txt",
+    "check": "exact",
+    "expected": "localhost",
+    "quiz": {
+      "question": "record ใดเก็บ IPv6 address?",
+      "answer": "AAAA",
+      "choices": [
+        "AAAA",
+        "MX",
+        "CNAME"
+      ],
+      "explanation": "AAAA คือ address record สำหรับ IPv6"
+    }
+  },
+  {
+    "id": "22",
+    "level": 4,
+    "title": "SSH และการถ่ายโอนไฟล์",
+    "tools": "ssh, ssh-keygen, scp, sftp",
+    "theory": "SSH เข้ารหัส transport และตรวจ host key; public key authentication ใช้ private key ที่ต้องป้องกัน. ไม่ควรปิด host key verification; ตรวจ fingerprint จากช่องทางที่เชื่อถือได้.",
+    "practice": "ssh -V; ssh-keygen -t ed25519 -f lab_key -N '' -C lab-only",
+    "task": "ใช้ ssh-keygen -y -f lab_key เพื่อสร้าง public key จาก private key ของ Lab และเขียน public key ลง result.txt ห้ามคัดลอก private key",
+    "check": "regex",
+    "expected": "^ssh-ed25519 [A-Za-z0-9+/=]+",
+    "quiz": {
+      "question": "ไฟล์ใดแชร์ให้ server ได้?",
+      "answer": "public key",
+      "choices": [
+        "public key",
+        "private key",
+        "ทั้งสองไฟล์"
+      ],
+      "explanation": "private key ต้องเก็บเป็นความลับ; lab key ไม่ใช้จริง"
+    }
+  },
+  {
+    "id": "23",
+    "level": 4,
+    "title": "Firewall และ packet capture",
+    "tools": "nft, ufw, tcpdump",
+    "theory": "Firewall stateful ติดตาม connection; input คือ traffic เข้า host forward คือผ่าน host. ตั้ง default deny หลังอนุญาตช่องทางจัดการที่จำเป็นและมี console recovery. จับเฉพาะ traffic ที่มีสิทธิ์.",
+    "practice": "ss -lnt; printf 'table inet lab {\\n chain input { type filter hook input priority 0; policy drop; iifname \"lo\" accept; ct state established,related accept; }\\n}\\n' > lab.nft",
+    "task": "เขียน rules.txt ที่มี policy drop, lo accept และ established,related accept ตามลำดับ ไม่ apply บน host",
+    "check": "regexfile",
+    "expected": "rules.txt=policy drop[\\s\\S]*lo.*accept[\\s\\S]*established,related.*accept",
+    "quiz": {
+      "question": "ทำไมต้องอนุญาต established traffic?",
+      "answer": "ให้ response ของ connection ที่อนุญาตกลับมาได้",
+      "choices": [
+        "ให้ response ของ connection ที่อนุญาตกลับมาได้",
+        "เปิดทุก port",
+        "ปิด DNS เสมอ"
+      ],
+      "explanation": "conntrack จำ state ของการเชื่อมต่อ"
+    }
+  },
+  {
+    "id": "24",
+    "level": 4,
+    "title": "HTTP และ Network troubleshooting",
+    "tools": "curl, ss, python3",
+    "theory": "แยกชั้น DNS→routing→TCP→TLS→HTTP; HTTP 4xx เป็น client-side status ส่วน 5xx เป็น server-side status. ใช้ loopback และ port สูงสำหรับ Lab.",
+    "practice": "python3 -m http.server 18080 --bind 127.0.0.1 # เปิดอีก Terminal",
+    "task": "ใน Lab terminal อีกหน้าต่าง ใช้ curl http://127.0.0.1:18080/ แล้วบันทึก HTTP status code ด้วย curl -s -o /dev/null -w '%{http_code}\\n' URL ลง result.txt; หยุด server ด้วย Ctrl+C",
+    "check": "exact",
+    "expected": "200",
+    "quiz": {
+      "question": "HTTP 503 บอกอะไร?",
+      "answer": "service unavailable",
+      "choices": [
+        "service unavailable",
+        "DNS ไม่พบชื่อเสมอ",
+        "TCP SYN สำเร็จเสมอ"
+      ],
+      "explanation": "503 คือ HTTP response ที่บอกว่าบริการไม่พร้อม"
+    }
+  },
+  {
+    "id": "25",
+    "level": 5,
+    "title": "Bash variables และ quoting",
+    "tools": "bash, printf, env",
+    "theory": "ตัวแปร shell ไม่ส่งต่อ child จน export; single quote ป้องกัน expansion double quote ยัง expand ตัวแปรแต่ป้องกัน word splitting; ใช้ printf แทน echo เมื่อข้อมูลไม่แน่นอน.",
+    "practice": "name='Linux Admin'; printf '%s\\n' \"$name\"",
+    "task": "สร้าง script.sh รับ argument แล้วพิมพ์ argument เดิมหนึ่งบรรทัด รองรับช่องว่าง",
+    "check": "script",
+    "expected": "echoarg",
+    "quiz": {
+      "question": "ทำไมใช้ \"$var\"?",
+      "answer": "ป้องกัน word splitting และ globbing",
+      "choices": [
+        "ป้องกัน word splitting และ globbing",
+        "ทำให้ variable เป็น root",
+        "ปิด expansion ทั้งหมด"
+      ],
+      "explanation": "double quote ยังขยายค่าตัวแปร แต่คงเป็น argument เดียว"
+    }
+  },
+  {
+    "id": "26",
+    "level": 5,
+    "title": "Conditions, loops และ exit status",
+    "tools": "bash, test, for, while",
+    "theory": "exit 0 หมายถึงสำเร็จ; if ใช้ exit status; [[ ]] เป็น Bash syntax และ [ ] เป็น test command. loop ต้องมีเงื่อนไขจบ และตรวจ input.",
+    "practice": "for n in 1 2 3; do printf '%s\\n' \"$n\"; done",
+    "task": "สร้าง script.sh รับเลขจำนวนเต็มแล้วพิมพ์ even หรือ odd ตามผล modulo 2",
+    "check": "script",
+    "expected": "parity",
+    "quiz": {
+      "question": "exit status 0 หมายถึง?",
+      "answer": "สำเร็จ",
+      "choices": [
+        "สำเร็จ",
+        "ล้มเหลว",
+        "process ถูก kill เสมอ"
+      ],
+      "explanation": "Unix convention ใช้ 0 สำหรับ success"
+    }
+  },
+  {
+    "id": "27",
+    "level": 5,
+    "title": "Regex และ text processing",
+    "tools": "grep, sed, awk, cut, sort, uniq",
+    "theory": "Regex ^ และ $ ยึดต้น/ท้ายบรรทัด; grep -E ใช้ extended regex; awk เหมาะกับ field และ aggregation; sort ก่อน uniq -c เมื่อข้อมูลไม่ได้เรียง.",
+    "practice": "printf 'alice,10\\nbob,20\\nalice,30\\n' > data.csv; awk -F, '{sum+=$2} END {print sum}' data.csv",
+    "task": "คำนวณผลรวม column 2 ด้วย awk และบันทึก result.txt",
+    "check": "exact",
+    "expected": "60",
+    "quiz": {
+      "question": "awk -F, กำหนดอะไร?",
+      "answer": "field separator เป็น comma",
+      "choices": [
+        "field separator เป็น comma",
+        "ไฟล์ output",
+        "regex ที่ต้องลบ"
+      ],
+      "explanation": "awk แบ่ง record ตาม field separator"
+    }
+  },
+  {
+    "id": "28",
+    "level": 5,
+    "title": "Robust scripting และ error handling",
+    "tools": "bash, shellcheck, mktemp, trap",
+    "theory": "set -u ตรวจ undefined variable; pipefail ทำให้ pipeline ล้มเหลวเมื่อส่วนหนึ่งล้มเหลว; set -e มีข้อยกเว้น ต้องตรวจ error สำคัญเอง. trap ใช้ cleanup และ mktemp ลด collision.",
+    "practice": "bash -c 'set -o pipefail; false | true'; printf 'exit=%s\\n' \"$?\"",
+    "task": "สร้าง script.sh รับ path; ถ้าเป็นไฟล์ให้พิมพ์ ok และ exit 0 ถ้าไม่ใช่ให้ exit 1",
+    "check": "script",
+    "expected": "filetest",
+    "quiz": {
+      "question": "pipefail ช่วยอะไร?",
+      "answer": "เผย failure จากคำสั่งใน pipeline",
+      "choices": [
+        "เผย failure จากคำสั่งใน pipeline",
+        "ทำให้คำสั่งเร็วขึ้น",
+        "ปิด stderr"
+      ],
+      "explanation": "ปกติ pipeline ใช้ status ของคำสั่งท้ายสุด"
+    }
+  },
+  {
+    "id": "29",
+    "level": 5,
+    "title": "Scheduling และ Git",
+    "tools": "crontab, systemd timer, git",
+    "theory": "Cron ใช้เวลา 5 ช่องและ environment จำกัด; systemd timer มี journal และ persistent option. Git เก็บประวัติ version; ไม่ commit secret หรือ progress database.",
+    "practice": "git init -q work; git -C work status --short; printf '0 2 * * *\\n'",
+    "task": "เขียน cron expression สำหรับรันทุกวันเวลา 02:00 ลง result.txt ไม่รวม command",
+    "check": "exact",
+    "expected": "0 2 * * *",
+    "quiz": {
+      "question": "cron expression 0 2 * * * หมายถึง?",
+      "answer": "ทุกวัน 02:00",
+      "choices": [
+        "ทุกวัน 02:00",
+        "ทุก 2 นาที",
+        "วันที่ 2 เท่านั้น"
+      ],
+      "explanation": "minute=0 hour=2 และ wildcard ในส่วนวัน"
+    }
+  },
+  {
+    "id": "30",
+    "level": 5,
+    "title": "Ansible และ configuration management",
+    "tools": "ansible, YAML, inventory",
+    "theory": "Ansible ใช้ inventory, module และ playbook; idempotence คือรันซ้ำแล้วไม่เปลี่ยนเมื่ออยู่ใน desired state. check mode ไม่รับประกันทุก module; secret ใช้ vault หรือ secret manager.",
+    "practice": "ansible --version; printf '[lab]\\nlocalhost ansible_connection=local\\n' > inventory.ini",
+    "task": "สร้าง playbook.yml สำหรับ localhost ที่ใช้ ansible.builtin.file สร้าง directory ./managed และ state: directory; ยังไม่ต้องรัน",
+    "check": "regexfile",
+    "expected": "playbook.yml=hosts: localhost[\\s\\S]*ansible.builtin.file:[\\s\\S]*state: directory",
+    "quiz": {
+      "question": "idempotence หมายถึง?",
+      "answer": "รันซ้ำแล้วไม่เปลี่ยน state ที่ถูกต้อง",
+      "choices": [
+        "รันซ้ำแล้วไม่เปลี่ยน state ที่ถูกต้อง",
+        "รันได้แค่ครั้งเดียว",
+        "ต้อง restart ทุกครั้ง"
+      ],
+      "explanation": "desired state ช่วยให้ automation ทำซ้ำได้"
+    }
+  },
+  {
+    "id": "31",
+    "level": 6,
+    "title": "sudo และ least privilege",
+    "tools": "sudo, visudo, id",
+    "theory": "sudo ให้สิทธิ์เฉพาะคำสั่งตาม policy; least privilege ให้เท่าที่จำเป็น. แก้ sudoers ด้วย visudo; หลีกเลี่ยง NOPASSWD: ALL และ command ที่ escape เป็น shell ได้.",
+    "practice": "id; sudo -l # ถ้ามี sudo และมีสิทธิ์",
+    "task": "เขียน policy.txt อธิบาย least privilege, visudo และ audit ตามลำดับ ไม่แก้ sudoers จริง",
+    "check": "regexfile",
+    "expected": "policy.txt=least privilege[\\s\\S]*visudo[\\s\\S]*audit",
+    "quiz": {
+      "question": "แก้ sudoers ควรใช้เครื่องมือใด?",
+      "answer": "visudo",
+      "choices": [
+        "visudo",
+        "echo เขียนทับ",
+        "chmod 777"
+      ],
+      "explanation": "visudo ตรวจ syntax ก่อนบันทึก"
+    }
+  },
+  {
+    "id": "32",
+    "level": 6,
+    "title": "ACL และ special permissions",
+    "tools": "getfacl, setfacl, chmod",
+    "theory": "ACL กำหนดสิทธิ์เพิ่มเติมต่อ user/group และ mask จำกัด effective permission; setgid บน directory สืบทอด group; sticky bit จำกัดการลบไฟล์ใน shared directory.",
+    "practice": "mkdir -p shared; chmod 1777 shared; ls -ld shared; getfacl shared # ถ้าติดตั้ง acl",
+    "task": "สร้าง team directory มี mode 2770 เพื่อให้ group inheritance",
+    "check": "mode",
+    "expected": "team=2770",
+    "quiz": {
+      "question": "sticky bit บน directory ทำหน้าที่อะไร?",
+      "answer": "จำกัดผู้ที่ลบหรือ rename ไฟล์ของคนอื่น",
+      "choices": [
+        "จำกัดผู้ที่ลบหรือ rename ไฟล์ของคนอื่น",
+        "เข้ารหัสไฟล์",
+        "บังคับ root login"
+      ],
+      "explanation": "เจ้าของไฟล์ เจ้าของ directory และผู้มีสิทธิ์พิเศษยังลบได้"
+    }
+  },
+  {
+    "id": "33",
+    "level": 6,
+    "title": "SSH hardening และ patching",
+    "tools": "sshd, apt, dnf",
+    "theory": "ก่อนปิด password login ต้องยืนยัน key login จาก session ใหม่และมี console recovery; PermitRootLogin no ลด direct root access. ตรวจ sshd -t ก่อน reload. Patching ต้องมี rollback plan.",
+    "practice": "ssh -V; printf 'PermitRootLogin no\\nPasswordAuthentication no\\n' > sshd-lab.conf",
+    "task": "สร้าง hardening.conf ระบุ PermitRootLogin no และ PasswordAuthentication no โดยไม่ apply จริง",
+    "check": "regexfile",
+    "expected": "hardening.conf=PermitRootLogin no[\\s\\S]*PasswordAuthentication no",
+    "quiz": {
+      "question": "ก่อน reload sshd ควรทำอะไร?",
+      "answer": "ตรวจ syntax และทดสอบ key login",
+      "choices": [
+        "ตรวจ syntax และทดสอบ key login",
+        "ปิด session เดิมทันที",
+        "ลบ host keys"
+      ],
+      "explanation": "ป้องกัน lockout และ config error"
+    }
+  },
+  {
+    "id": "34",
+    "level": 6,
+    "title": "SELinux และ AppArmor",
+    "tools": "getenforce, ls -Z, aa-status",
+    "theory": "DAC คือ Unix permissions; MAC เพิ่ม policy ที่จำกัด process. SELinux ใช้ labels/types ส่วน AppArmor ใช้ profile โดยอ้าง path เป็นหลัก. ตรวจ denial ก่อนปรับ policy ไม่ปิดระบบป้องกันเพื่อแก้ปัญหาแบบถาวร.",
+    "practice": "command -v getenforce; command -v aa-status; ls -Z . # ผลขึ้นกับ distro",
+    "task": "เขียน diagnosis.txt ระบุ DAC, MAC, denial, policy ตามลำดับ พร้อมคำอธิบาย",
+    "check": "regexfile",
+    "expected": "diagnosis.txt=DAC[\\s\\S]*MAC[\\s\\S]*denial[\\s\\S]*policy",
+    "quiz": {
+      "question": "เมื่อพบ MAC denial ควรทำอะไรเป็นอันดับแรก?",
+      "answer": "ตรวจ log และ policy",
+      "choices": [
+        "ตรวจ log และ policy",
+        "ปิด MAC ถาวร",
+        "chmod 777"
+      ],
+      "explanation": "ต้องหาสาเหตุจาก context และ policy ก่อน"
+    }
+  },
+  {
+    "id": "35",
+    "level": 6,
+    "title": "Integrity, audit และ secrets",
+    "tools": "sha256sum, auditctl, ausearch",
+    "theory": "Hash ช่วยตรวจการเปลี่ยนแปลงแต่ไม่รับรองผู้ส่งถ้า checksum ไม่เชื่อถือ; auditd บันทึกเหตุการณ์ตาม rules. ห้ามเก็บ password หรือ private key ใน Git หรือ log.",
+    "practice": "printf 'trusted\\n' > config.txt; sha256sum config.txt > manifest.sha256; sha256sum -c manifest.sha256",
+    "task": "สร้าง checksum สำหรับ config.txt ลง final.sha256 โดยใช้ sha256sum",
+    "check": "checksum",
+    "expected": "final.sha256=config.txt",
+    "quiz": {
+      "question": "hash เพียงอย่างเดียวพิสูจน์ผู้ส่งได้หรือไม่?",
+      "answer": "ไม่ได้",
+      "choices": [
+        "ไม่ได้",
+        "ได้เสมอ",
+        "ได้เมื่อไฟล์ใหญ่"
+      ],
+      "explanation": "ต้องมี trusted channel หรือลายเซ็นสำหรับ authenticity"
+    }
+  },
+  {
+    "id": "36",
+    "level": 6,
+    "title": "Incident response และ security baseline",
+    "tools": "ss, ps, journalctl, sha256sum",
+    "theory": "Incident response เริ่มจาก triage, containment, evidence, eradication, recovery และ review. เก็บเวลา timezone และหลักฐานก่อนเปลี่ยน state; อย่าลบ log หรือ kill process โดยไม่เข้าใจผลกระทบ.",
+    "practice": "date -u; ps -eo pid,comm | head; ss -lnt",
+    "task": "สร้าง incident.txt มี timeline, evidence, containment, recovery และ lesson learned ตามลำดับ จากสถานการณ์จำลอง service ผิดปกติ",
+    "check": "regexfile",
+    "expected": "incident.txt=timeline[\\s\\S]*evidence[\\s\\S]*containment[\\s\\S]*recovery[\\s\\S]*lesson learned",
+    "quiz": {
+      "question": "สิ่งใดสำคัญก่อนเปลี่ยนระบบที่เกิด incident?",
+      "answer": "เก็บหลักฐานและประเมินผลกระทบ",
+      "choices": [
+        "เก็บหลักฐานและประเมินผลกระทบ",
+        "ลบ log ทั้งหมด",
+        "reboot ทุกเครื่อง"
+      ],
+      "explanation": "หลักฐานช่วยหาสาเหตุและลดความเสียหายจากการแก้ผิด"
+    }
+  },
+  {
+    "id": "37",
+    "level": 7,
+    "title": "Web server และ reverse proxy",
+    "tools": "nginx, curl, systemctl",
+    "theory": "Reverse proxy รับ request แล้วส่งให้ upstream; Host header และ TLS termination ต้องตั้งค่าให้ถูก. nginx -t ตรวจ config ก่อน reload; ไม่เปิด admin interface สู่ public network.",
+    "practice": "printf 'server { listen 127.0.0.1:8080; location / { proxy_pass http://127.0.0.1:9000; } }\\n' > proxy.conf; cat proxy.conf",
+    "task": "สร้าง site.conf ที่ listen 127.0.0.1:8080 และ proxy_pass http://127.0.0.1:9000; ไม่ติดตั้งจริง",
+    "check": "regexfile",
+    "expected": "site.conf=listen 127\\.0\\.0\\.1:8080;[\\s\\S]*proxy_pass http://127\\.0\\.0\\.1:9000;",
+    "quiz": {
+      "question": "reverse proxy มีหน้าที่อะไร?",
+      "answer": "รับ request และส่งไป upstream",
+      "choices": [
+        "รับ request และส่งไป upstream",
+        "แทน filesystem",
+        "จัดการ UID"
+      ],
+      "explanation": "proxy แยก client จาก backend และจัดการ routing ได้"
+    }
+  },
+  {
+    "id": "38",
+    "level": 7,
+    "title": "Containers และ images",
+    "tools": "docker, podman, OCI",
+    "theory": "Container แชร์ kernel แต่แยก resources ด้วย namespaces/cgroups; image เป็น layers ส่วน container มี writable layer. volume ช่วยเก็บข้อมูลนอก lifecycle; หลีกเลี่ยง privileged container และ docker socket exposure.",
+    "practice": "docker version; podman version # ถ้ามี Podman",
+    "task": "สร้าง Dockerfile ใช้ FROM alpine:3.22 และ CMD [\"echo\", \"linux\"] โดยไม่ต้อง pull image",
+    "check": "regexfile",
+    "expected": "Dockerfile=FROM alpine:3\\.22[\\s\\S]*CMD.*echo.*linux",
+    "quiz": {
+      "question": "container ต่างจาก VM อย่างไร?",
+      "answer": "แชร์ host kernel ตามปกติ",
+      "choices": [
+        "แชร์ host kernel ตามปกติ",
+        "มี kernel แยกเสมอ",
+        "ไม่ใช้ process"
+      ],
+      "explanation": "VM รัน guest kernel ส่วน container ใช้ host kernel"
+    }
+  },
+  {
+    "id": "39",
+    "level": 7,
+    "title": "Container networking และ persistence",
+    "tools": "docker compose, podman, volumes",
+    "theory": "Bridge network เชื่อม container; publish port เปิดช่องทางจาก host; bind mount อ้าง host path ส่วน named volume จัดการโดย engine. จำกัด bind address ให้เหมาะกับการใช้งาน.",
+    "practice": "docker network ls; docker volume ls",
+    "task": "สร้าง compose.yml มี services, image, port mapping 127.0.0.1:8080:80 และ volumes ตามลำดับ โดยยังไม่รัน",
+    "check": "regexfile",
+    "expected": "compose.yml=services:[\\s\\S]*image:[\\s\\S]*127\\.0\\.0\\.1:8080:80[\\s\\S]*volumes:",
+    "quiz": {
+      "question": "publish port 127.0.0.1:8080 จำกัดอะไร?",
+      "answer": "bind ให้เข้าถึงจาก loopback ของ host ตามปกติ",
+      "choices": [
+        "bind ให้เข้าถึงจาก loopback ของ host ตามปกติ",
+        "เปิด Internet ทุก interface",
+        "ลบ volume"
+      ],
+      "explanation": "binding เฉพาะ loopback ช่วยจำกัด exposure"
+    }
+  },
+  {
+    "id": "40",
+    "level": 7,
+    "title": "Virtualization และ VM management",
+    "tools": "KVM, QEMU, libvirt, virsh",
+    "theory": "Hypervisor จัดสรร virtual CPU, RAM, storage และ network; KVM ใช้ hardware virtualization. Snapshot เหมาะกับ rollback ระยะสั้น ไม่ใช่ backup อิสระ; guest tools ช่วย shutdown และ inventory.",
+    "practice": "lscpu | grep -i virtualization; test -e /dev/kvm && ls -l /dev/kvm",
+    "task": "สร้าง vm-plan.txt ระบุ vCPU, RAM, disk, network, snapshot พร้อมค่าที่เลือกสำหรับ Ubuntu Server VM",
+    "check": "regexfile",
+    "expected": "vm-plan.txt=vCPU[\\s\\S]*RAM[\\s\\S]*disk[\\s\\S]*network[\\s\\S]*snapshot",
+    "quiz": {
+      "question": "snapshot ใช้แทน backup อิสระได้ไหม?",
+      "answer": "ไม่ได้",
+      "choices": [
+        "ไม่ได้",
+        "ได้เสมอ",
+        "ได้เมื่อใช้ KVM"
+      ],
+      "explanation": "snapshot อาจพึ่ง disk ต้นฉบับและ failure domain เดียวกัน"
+    }
+  },
+  {
+    "id": "41",
+    "level": 7,
+    "title": "Monitoring และ observability",
+    "tools": "uptime, free, vmstat, Prometheus",
+    "theory": "Metrics แสดงแนวโน้ม logs อธิบายเหตุการณ์ traces ตาม request; RED คือ rate errors duration และ USE คือ utilization saturation errors. Alert ควรชี้ผลกระทบ ไม่ใช่ทุก spike.",
+    "practice": "uptime; free -m; vmstat 1 2",
+    "task": "บันทึกผล free -m ลง result.txt เพื่อระบุ memory total และ available",
+    "check": "regex",
+    "expected": "(?m)^Mem:\\s+\\d+\\s+\\d+",
+    "quiz": {
+      "question": "ควร alert จากอะไร?",
+      "answer": "สัญญาณผลกระทบที่มีความหมาย",
+      "choices": [
+        "สัญญาณผลกระทบที่มีความหมาย",
+        "ทุก CPU spike",
+        "จำนวน log อย่างเดียว"
+      ],
+      "explanation": "threshold ต้องสัมพันธ์กับ service health และ baseline"
+    }
+  },
+  {
+    "id": "42",
+    "level": 7,
+    "title": "Reliability, load balancing และ runbook",
+    "tools": "curl, health check, systemd",
+    "theory": "SLO คือเป้าหมายความน่าเชื่อถือ SLI คือค่าที่วัดจริง; load balancer กระจาย request และตัด unhealthy backend. Timeout และ retry ต้องมีขอบเขตเพื่อไม่เพิ่มโหลดเกิน.",
+    "practice": "printf '200\\n200\\n503\\n200\\n' > status.log; grep -c '^200$' status.log",
+    "task": "คำนวณ availability จาก 4 requests ใน status.log แล้วเขียนผลเป็น 75% ลง result.txt",
+    "check": "exact",
+    "expected": "75%",
+    "quiz": {
+      "question": "SLI หมายถึงอะไร?",
+      "answer": "ตัวชี้วัดจริงของบริการ",
+      "choices": [
+        "ตัวชี้วัดจริงของบริการ",
+        "เป้าหมายที่ตั้งไว้เท่านั้น",
+        "ชื่อ load balancer"
+      ],
+      "explanation": "SLO ตั้งเป้าหมายจาก SLI"
+    }
+  },
+  {
+    "id": "43",
+    "level": 8,
+    "title": "Kernel, /proc, /sys และ sysctl",
+    "tools": "uname, sysctl, procfs, sysfs",
+    "theory": "Kernel expose runtime information ผ่าน /proc และ device model ผ่าน /sys; sysctl อ่านหรือแก้ tunable บางตัว. การปรับ tuning ต้องมี baseline, rollback และสิทธิ์; Lab อ่านอย่างเดียว.",
+    "practice": "cat /proc/version; sysctl kernel.ostype",
+    "task": "ใช้ sysctl -n kernel.ostype เขียน result.txt",
+    "check": "exact",
+    "expected": "Linux",
+    "quiz": {
+      "question": "/proc เป็นอะไร?",
+      "answer": "virtual filesystem",
+      "choices": [
+        "virtual filesystem",
+        "backup disk",
+        "package manager"
+      ],
+      "explanation": "kernel สร้างข้อมูลแบบ runtime"
+    }
+  },
+  {
+    "id": "44",
+    "level": 8,
+    "title": "CPU, memory และ load analysis",
+    "tools": "top, vmstat, free, uptime",
+    "theory": "Load average บน Linux รวม runnable และ uninterruptible tasks; memory available เหมาะกว่าดู free เพียงอย่างเดียว. CPU utilization สูงไม่ได้บอก bottleneck โดยลำพัง ต้องดู run queue และ latency.",
+    "practice": "cat /proc/loadavg; vmstat 1 3; free -m",
+    "task": "บันทึก /proc/loadavg ลง result.txt",
+    "check": "regex",
+    "expected": "^\\d+\\.\\d+\\s+\\d+\\.\\d+\\s+\\d+\\.\\d+\\s+\\d+/\\d+\\s+\\d+",
+    "quiz": {
+      "question": "load average สูงหมายถึง CPU usage 100% เสมอหรือไม่?",
+      "answer": "ไม่เสมอ",
+      "choices": [
+        "ไม่เสมอ",
+        "ใช่เสมอ",
+        "หมายถึง disk เต็ม"
+      ],
+      "explanation": "งานที่รอ uninterruptible I/O อาจเพิ่ม load"
+    }
+  },
+  {
+    "id": "45",
+    "level": 8,
+    "title": "Disk I/O และ performance diagnosis",
+    "tools": "iostat, pidstat, /proc/diskstats",
+    "theory": "Latency, throughput และ IOPS ต่างกัน; saturation คือคิวสะสม; iostat -xz ช่วยอ่าน await และ utilization แต่ %util ไม่ใช่ตัวตัดสินทุกอุปกรณ์. อย่า benchmark destructive บน disk จริง.",
+    "practice": "cat /proc/diskstats | head; iostat -xz 1 2 # ถ้าติดตั้ง sysstat",
+    "task": "เขียน io-plan.txt ระบุ latency, IOPS, throughput, saturation, baseline ตามลำดับ และบอกวิธีเก็บค่า",
+    "check": "regexfile",
+    "expected": "io-plan.txt=latency[\\s\\S]*IOPS[\\s\\S]*throughput[\\s\\S]*saturation[\\s\\S]*baseline",
+    "quiz": {
+      "question": "IOPS วัดอะไร?",
+      "answer": "จำนวน I/O operations ต่อวินาที",
+      "choices": [
+        "จำนวน I/O operations ต่อวินาที",
+        "bytes ต่อวินาที",
+        "CPU temperature"
+      ],
+      "explanation": "throughput วัดปริมาณข้อมูลต่อเวลา ไม่ใช่จำนวน operations"
+    }
+  },
+  {
+    "id": "46",
+    "level": 8,
+    "title": "System calls และ process tracing",
+    "tools": "strace, lsof, /proc",
+    "theory": "System call คือ interface จาก user space ไป kernel; strace เห็น openat/read/write/connect และ errno; ใช้เฉพาะ process ที่มีสิทธิ์. tracing มี overhead และอาจเห็น secret.",
+    "practice": "strace -e trace=write -o trace.log /usr/bin/printf 'lab\\n' # ต้องติดตั้ง strace",
+    "task": "สร้าง trace.log ด้วยคำสั่ง guided แล้วคัดลอกบรรทัด write(1,... ลง result.txt",
+    "check": "regex",
+    "expected": "write\\(1,.*lab",
+    "quiz": {
+      "question": "strace ช่วยดูอะไร?",
+      "answer": "system calls และ return values",
+      "choices": [
+        "system calls และ return values",
+        "source code ของ kernel ทั้งหมด",
+        "DNS records เท่านั้น"
+      ],
+      "explanation": "strace แสดง boundary ระหว่าง process กับ kernel"
+    }
+  },
+  {
+    "id": "47",
+    "level": 8,
+    "title": "Namespaces, cgroups และ resource limits",
+    "tools": "lsns, unshare, systemd-cgls",
+    "theory": "Namespace แยกมุมมอง PID, mount, network ฯลฯ; cgroup จำกัด/บัญชี CPU memory I/O; cgroup v2 ใช้ unified hierarchy. isolation ไม่ได้เป็น security boundary สมบูรณ์เพียงอย่างเดียว.",
+    "practice": "lsns; cat /proc/self/cgroup; readlink /proc/self/ns/pid",
+    "task": "บันทึกผล readlink /proc/self/ns/pid ลง result.txt",
+    "check": "regex",
+    "expected": "^pid:\\[\\d+\\]$",
+    "quiz": {
+      "question": "cgroup ใช้หลัก ๆ เพื่ออะไร?",
+      "answer": "จัดกลุ่มและควบคุม resource",
+      "choices": [
+        "จัดกลุ่มและควบคุม resource",
+        "แปล DNS",
+        "สร้าง filesystem archive"
+      ],
+      "explanation": "cgroup ใช้ accounting และ limits ส่วน namespace แยกมุมมอง"
+    }
+  },
+  {
+    "id": "48",
+    "level": 8,
+    "title": "Troubleshooting และ disaster recovery",
+    "tools": "journalctl, systemctl, ss, curl, rsync",
+    "theory": "ใช้ symptom→scope→hypothesis→evidence→fix→verify→review; เปลี่ยนทีละอย่างและเก็บ rollback. Disaster recovery ต้องมี restore test, RTO/RPO และ owner. บันทึก timeline ไม่เดาสาเหตุ.",
+    "practice": "printf 'ERROR bind address already in use\\n' > failure.log; cat failure.log; ss -lnt",
+    "task": "เขียน runbook.txt สำหรับ service bind ไม่ได้ มี symptom, evidence, hypothesis, fix, rollback, verify, RTO, RPO ตามลำดับ และแยกการตรวจสอบจากการแก้",
+    "check": "regexfile",
+    "expected": "runbook.txt=symptom[\\s\\S]*evidence[\\s\\S]*hypothesis[\\s\\S]*fix[\\s\\S]*rollback[\\s\\S]*verify[\\s\\S]*RTO[\\s\\S]*RPO",
+    "quiz": {
+      "question": "หลังแก้ incident ควรทำอะไร?",
+      "answer": "verify service และบันทึกผล",
+      "choices": [
+        "verify service และบันทึกผล",
+        "ปิด ticket โดยไม่ตรวจ",
+        "ลบหลักฐาน"
+      ],
+      "explanation": "ตรวจว่าบริการฟื้นและไม่เกิด regression"
+    }
+  }
+]
